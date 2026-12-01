@@ -422,20 +422,37 @@ the scan of that page. Numbers link to the footnotes below.</p></details>
 
 
 def index_html() -> str:
+    """Home page: the contents in the shared Open Seforim layout (openseforim-site/tools/toc.py), one line per
+    part or class of animals; the front matter and the test entry apart; the notes folded below."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "openseforim-site" / "tools"))
+    import toc
     done = lambda d: (DATA / "entries" / d["entry"] / "en.json").exists()  # list only translated documents
-    li = lambda ds: "".join(f'<li><a href="{d["slug"]}.html"><strong>{html.escape(d["title"])}</strong></a>'
-                            f'<span>{html.escape(d["sub"])}</span></li>' for d in ds if done(d))
-    items = li(CONTENTS) + "</ul><h2>Entries</h2><ul class=\"docs\">" + li(DOCS)
+    docs = [d for d in DOCS if done(d)]
+    item = lambda d: {"href": f'{d["slug"]}.html', "n": "", "title": html.escape(d["title"].split(": ", 1)[-1])}
+    first = [d for d in docs if d["title"].startswith("First part")]
+    classes = [d for d in docs if "class:" in d["title"]]
+    rest = [d for d in docs if d not in first and d not in classes and "test entry" not in d["title"]]
+    test = [d for d in docs if "test entry" in d["title"]]
+    sections = [{"label": "First part", "items": [item(d) for d in first]},
+                {"label": "Second part: the animals", "items": [item(d) for d in classes]},
+                {"label": "Supplement and registers", "items": [item(d) for d in rest]}]
+    extras = ("Title page, preface, Lewysohn's contents, abbreviations, test entry",
+              [(f'{d["slug"]}.html', html.escape(d["title"])) for d in CONTENTS if done(d)]
+              + [("abbreviations.html", "Abbreviations and short references")]
+              + [(f'{d["slug"]}.html', html.escape(d["title"])) for d in test])
+    contents = toc.render([{"title": None, "sections": [s for s in sections if s["items"]]}], extras=extras)
     body = f"""{header("index.html")}
 <main class="index">
 <h1>Ludwig Lewysohn, <i>Die Zoologie des Talmuds</i></h1>
+<p class="sub">The animals of the Talmud and Midrash (Frankfurt am Main, 1858), in German with an English translation</p>
+{contents}
+<details class="os-edition"><summary>About this edition: the book, the method, related projects</summary>
 <p class="lede">Frankfurt am Main, 1858: the first systematic collection of the Talmudic and
 Midrashic material on animals, in German (set in Fraktur) with Hebrew, Aramaic, Greek and Latin.
 This reading edition has the whole book, pp. 1–400 and the front matter, with an English translation. The companion project for plants is
 <a href="https://openseforim.org/loew/">Löw, <i>Die Flora der Juden</i></a>.</p>
-<p class="lede"><b>New:</b> <a href="{FACTCHECK}">Talmud zoology fact-check</a>, the Talmud's statements
+<p class="lede"><a href="{FACTCHECK}">Talmud zoology fact-check</a>: the Talmud's statements
 on animals (and Lewysohn's comments on them) checked against modern zoology, with links to the §§ here.</p>
-<ul class="docs">{items}</ul>
 <h2>What this is</h2>
 <ul class="plain">
 <li>The transcription and the translation are made with AI models (transcription: Claude Opus 5.5
@@ -444,9 +461,10 @@ checks; translation: Opus 5.5). Two pages (pp. 68 and 70) were checked by hand.<
 <li>The book has no list of abbreviations. They are expanded from a table built from the text and
 reviewed by hand (<a href="abbreviations.html">table</a>); “guess” marks an expansion that is not
 certain.</li>
-<li>Each page links to the scan: please check it before citing anything.</li>
 <li>Code, data, method and costs: <a href="{REPO}">{REPO.split("//")[1]}</a>.</li>
 </ul>
+</details>
+<p class="sub">Each page links to the scan: please check it before citing anything.</p>
 </main>"""
     return page_html("Lewysohn, Zoologie des Talmuds · reading edition", body,
                      "German text and English translation of Ludwig Lewysohn, Die Zoologie des Talmuds (1858)")
