@@ -1,4 +1,6 @@
-# lewysohn-zoologie
+# Ludwig Lewysohn, *Die Zoologie des Talmuds*: German text and English translation
+
+**Read it online: <https://openseforim.org/lewysohn/>**
 
 Cite as: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24458143.svg)](https://doi.org/10.5281/zenodo.24458143) (Zenodo; this DOI always points to the newest release)
 
