@@ -6,7 +6,9 @@ logs/
 data/raw/*.jpg
 data/raw/*.part
 data/preview/
-data/cache/
+# the IIIF manifests stay in git: the build reads them (CI must not fetch them from Frankfurt)
+data/cache/*
+!data/cache/manifests/
 data/ocr/_raw/
 data/gold/*.scan.jpg
 *.bak
