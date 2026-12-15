@@ -1,5 +1,7 @@
 # Ludwig Lewysohn, *Die Zoologie des Talmuds*: German text and English translation
 
+The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` is not committed. To preview locally: `py -3.13 build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
+
 **Read it online: <https://openseforim.org/lewysohn/>**
 
 Cite as: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24458143.svg)](https://doi.org/10.5281/zenodo.24458143) (Zenodo; this DOI always points to the newest release)
