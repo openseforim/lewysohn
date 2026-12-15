@@ -1,14 +1,16 @@
 # Ludwig Lewysohn, *Die Zoologie des Talmuds*: German text and English translation
 
-The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` is not committed. To preview locally: `py -3.13 build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
-
-**Read it online: <https://openseforim.org/lewysohn/>**
-
-Cite as: [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24458143.svg)](https://doi.org/10.5281/zenodo.24458143) (Zenodo; this DOI always points to the newest release)
-
 OCR and English translation of Ludwig Lewysohn, *Die Zoologie des Talmuds: eine umfassende
 Darstellung der rabbinischen Zoologie* (Frankfurt a. M.: Baer, 1858; XII, 400 pp.), the first
 systematic collection of the Talmudic and Midrashic material on animals.
+
+<!-- top block: made by openseforim-kit/scripts/readme_top_block.py; edit work.json, not these lines -->
+**[Read it at openseforim.org/lewysohn](https://openseforim.org/lewysohn/)**
+
+- **Status:** Complete
+- **Cite:** Ludwig Lewysohn, *Die Zoologie des Talmuds*, German text with English translation, ed. Ezra Brand. Open Seforim, <https://openseforim.org/lewysohn/>. DOI: [10.5281/zenodo.24458143](https://doi.org/10.5281/zenodo.24458143)
+- **Found a mistake?** [Open an issue](https://github.com/openseforim/lewysohn/issues) on this repository.
+<!-- end of top block -->
 
 Same pipeline, rules and output as my Löw project,
 [low-flora](https://github.com/openseforim/loew) (Löw, *Die Flora der Juden*). Work in
@@ -355,3 +357,7 @@ and documentation) is under [CC BY-SA 4.0](https://creativecommons.org/licenses/
 
 Lewysohn's *Die Zoologie des Talmuds* (1858) is in the public domain; the scans are by the
 Frankfurt University Library (Freimann collection), Public Domain Mark 1.0, and are not stored here.
+
+## For developers
+
+The pages are built by GitHub Actions on every push and once a day (`.github/workflows/build.yml`, with the shared build kit [openseforim/kit](https://github.com/openseforim/kit)); `docs/*.html` is not committed. To preview locally: `py -3.13 build_site.py` (needs the kit: `py -3.13 -m pip install -e ../openseforim-kit`).
