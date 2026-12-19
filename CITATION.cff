@@ -9,10 +9,19 @@ abstract: "German text and English translation of the 1858 study of the animals 
 license: CC-BY-SA-4.0
 url: "https://openseforim.org/lewysohn/"
 repository-code: "https://github.com/openseforim/lewysohn"
+languages:
+  - eng
+  - deu
 keywords:
   - "Judaica"
   - "Hebrew"
   - "digital humanities"
   - "translation"
   - "digital edition"
+  - "Ludwig Lewysohn"
+  - "animals of the Talmud"
+  - "zoology"
+  - "realia"
+  - "Wissenschaft des Judentums"
+  - "German"
 doi: "10.5281/zenodo.24458143"
